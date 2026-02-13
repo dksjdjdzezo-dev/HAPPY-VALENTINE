@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Ivana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #ff4d6d; --s: #ffb3c1; --bg: #fff0f3; --text: #333; }
+        body { margin: 0; background: var(--bg); font-family: 'Poppins', sans-serif; min-height: 100vh; transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1); overflow-x: hidden; }
+        .heart-bg { position: fixed; top: -10%; color: rgba(255, 77, 109, 0.3); font-size: 20px; animation: fall linear infinite; z-index: -1; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 40px 20px; box-sizing: border-box; }
+        .screen { display: none; width: 100%; max-width: 800px; animation: slideZoom 1s ease-in-out; }
+        .screen.active { display: block; }
+        @keyframes slideZoom { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        h1 { font-family: 'Dancing Script', cursive; color: var(--p); font-size: clamp(2.8rem, 10vw, 4.5rem); text-align: center; margin-bottom: 15px; }
+        .m-logo { width: 220px; cursor: pointer; transition: 0.6s; filter: drop-shadow(0 15px 30px rgba(255, 77, 109, 0.4)); margin: 0 auto 30px; display: block; }
+        .content-img { width: 100%; max-width: 400px; border-radius: 35px; margin: 30px auto; border: 8px solid white; box-shadow: 0 15px 45px rgba(0,0,0,0.15); display: block; }
+        .love-letter-text { font-size: 1.25rem; line-height: 2.1; color: #444; text-align: center; white-space: pre-line; background: rgba(255,255,255,0.7); backdrop-filter: blur(15px); padding: 40px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .poetry { font-family: 'Playfair Display', serif; font-style: italic; color: #ce1212; font-size: 1.4rem; margin-bottom: 15px; display: block; border-bottom: 2px solid var(--s); padding-bottom: 10px; }
+        .slovak-inline { color: #d63384; font-weight: 600; font-style: italic; display: block; margin-top: 15px; font-size: 1.15rem; }
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 35px; }
+        button { background: var(--p); color: white; border: none; padding: 18px 55px; border-radius: 60px; cursor: pointer; font-size: 1.2rem; font-weight: 600; transition: 0.4s; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3); }
+        button:hover { transform: translateY(-5px); background: #ff1a4a; }
+        #no-btn { position: relative; background: #666; }
+        #music-btn { position: fixed; top: 25px; right: 25px; background: white; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/ymnatsl2f38pvspiheyz8/Stephen-Sanchez-Until-I-Found-You-Lyrics.mp4?rlkey=c9vj33khxi21f3zj7v4u2ownw&st=4l0kf9e7&raw=1" type="audio/mp4">
+    </audio>
+
+    <div class="container">
+        <div id="step1" class="screen active">
+            <img src="https://i.postimg.cc/tJrzvyW0/loveletter.png" class="m-logo" onclick="startStory()">
+            <h1>Pre moju kráľovnú Ivanu</h1>
+            <p style="text-align:center; font-style: italic; font-size: 1.3rem;">"Before you, I was lost. Now, I am home."</p>
+            <p style="text-align:center; opacity: 0.7;">Click the letter to enter our story...</p>
+        </div>
+
+        <div id="step2" class="screen">
+            <h1>Wait! A Question...</h1>
+            <p class="love-letter-text">
+                Ivana, this world is built only for you. But before we continue, I must ask: 
+                Do you love Zaid more than anything? 
+                <span class="slovak-inline">Miluješ ma tak veľmi, ako ja milujem teba?</span>
+            </p>
+            <div class="btn-group">
+                <button onclick="goStep(3, '#fff5f7')">YES, FOREVER! ❤️</button>
+                <button id="no-btn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="step3" class="screen">
+            <h1>Feb 7 - Rose Day 🌹</h1>
+            <img src="https://i.postimg.cc/kgCpVMsh/rose.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"Si moja Sakura v každom ročnom období."</span>
+                Ivana, you are the red rose in a world of thorns. No flower on earth can match the elegance and beauty you carry. 
+                Every time I think of you, my heart blooms like a garden in spring. You are the color in my life, my beautiful Sakura. I promise to protect your petals from every storm.
+                <span class="slovak-inline">Si tá najkrajšia kvetina v celej galaxii a ja budem navždy tvojím záhradníkom.</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(4, '#eef5ff')">Next Day →</button></div>
+        </div>
+
+        <div id="step4" class="screen">
+            <h1>Feb 8 - Propose Day 💍</h1>
+            <img src="https://i.postimg.cc/s2v9xbkH/logo.jpg" class="content-img" style="max-width: 150px;">
+            <p class="love-letter-text">
+                <span class="poetry">"Od Robloxu až po nekonečno."</span>
+                Meeting you on that 'Therapy' map wasn't an accident—it was destiny. I was looking for healing, and I found an angel. 
+                You didn't just talk to me; you saved me from my own darkness. I don't want anyone else but you, Ivana. I want to build a real life with you, far beyond the screens.
+                <span class="slovak-inline">Chcem s tebou stráviť každú sekundu svojho života. Si moja spriaznená duša.</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(5, '#fdf2e9')">Next Day →</button></div>
+        </div>
+
+        <div id="step5" class="screen">
+            <h1>Feb 9 - Chocolate Day 🍫</h1>
+            <img src="https://i.postimg.cc/vTpsnRB2/blackchocolate.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"Sladšia ako tá najlepšia čokoláda."</span>
+                I know you love dark chocolate, but you are a million times sweeter. Your voice is my favorite melody.
+                Forget all the nonsense in the world, the Diddy oils and the noise; our love is pure and sweet. You are the sugar that makes my life taste perfect.
+                <span class="slovak-inline">Tvoja láska je pre mňa sladšia než akákoľvek čokoláda na svete.</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(6, '#fff8e1')">Next Day →</button></div>
+        </div>
+
+        <div id="step6" class="screen">
+            <h1>Feb 10 - Teddy Day 🧸</h1>
+            <img src="https://i.postimg.cc/T2Z1mFZf/teddy-bear.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"Môj osobný plyšový macík."</span>
+                You are my comfort, Ivana. Whenever the world feels heavy, I imagine hugging you and everything feels okay. 
+                Even if I'm not there to hold you yet, my heart is always wrapped around you like a warm hug.
+                <span class="slovak-inline">Si moje bezpečie a môj domov. Vždy ťa budem chrániť.</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(7, '#e8f5e9')">Next Day →</button></div>
+        </div>
+
+        <div id="step7" class="screen">
+            <h1>Feb 11 - Promise Day 🤝</h1>
+            <p class="love-letter-text">
+                <span class="poetry">"Sľubujem ti svoju vernosť."</span>
+                I promise to be your rock, your best friend, and your biggest supporter. I promise to laugh at your jokes and dry your tears.
+                And I swear, no "Epstein" lists for me—only your heart's list! I promise to stay by your side through everything.
+                <span class="slovak-inline">Sľubujem ti, že ťa nikdy neopustím a budem ťa milovať navždy.</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(8, '#fce4ec')">Next Day →</button></div>
+        </div>
+
+        <div id="step8" class="screen">
+            <h1>Feb 12 - Hug Day 🤗</h1>
+            <img src="https://i.postimg.cc/dVK8qfZv/first-photo.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"The most unique hug in history!"</span>
+                Look at this! Only you could pull off wearing a bikini over your clothes and still look this adorable. This is exactly why I love you—you're hilariously perfect.
+                I need a hug from this specific girl right now! 
+                <span class="slovak-inline">Tento tvoj štýl je legendárny! Si tak vtipná a krásna zároveň. Potrebujem ťa objať!</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(9, '#ffcdd2')">Next Day →</button></div>
+        </div>
+
+        <div id="step9" class="screen">
+            <h1>Feb 13 - Kiss Day 💋</h1>
+            <img src="https://i.postimg.cc/2jMMrnQs/third-photo.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"A silly kiss for a silly queen."</span>
+                Stop being so cute! You sticking your tongue out is my favorite thing ever. Sending you a million kisses to that goofy face.
+                You are breathtaking even when you're being a dork, and that's my favorite version of you.
+                <span class="slovak-inline">Si také trdlo, ale si MOJE trdlo. Posielam ti tie najsladšie bozky!</span>
+            </p>
+            <div class="btn-group"><button onclick="goStep(10, '#ffffff')">Valentine's Day! 💝</button></div>
+        </div>
+
+        <div id="step10" class="screen">
+            <h1>Happy Valentine's Day 💝</h1>
+            <img src="https://i.postimg.cc/bJMt4Vfm/second-photo.jpg" class="content-img">
+            <p class="love-letter-text">
+                <span class="poetry">"My Stunning Slovakian Queen."</span>
+                Look at you here... absolutely breathtaking. This is the woman who stole my heart. 
+                Happy Valentine's Day, my love. Thank you for being the highlight of my every single day. I am the luckiest man in the world to call you mine.
+            </p>
+            <div class="btn-group"><button onclick="goStep(11, '#ffffff')">A Final Message... 💌</button></div>
+        </div>
+
+        <div id="step11" class="screen">
+            <h1>Navždy Tvoj ❤️</h1>
+            <div class="love-letter-text">
+                <span class="poetry">"Z hĺbky môjho srdca..."</span>
+                <span class="slovak-inline" style="font-size: 1.4rem; line-height: 1.8;">
+                Moja drahá Iva, milujem ťa viac než čokoľvek na tomto svete. 
+                Si môj život, moja terapia a moja celá budúcnosť. 
+                Nikdy na teba neprestanem myslieť. 
+                Si tá najkrajšia žena na celom Slovensku aj v celom vesmíre. 
+                Ďakujem ti za tvoj úsmev, tvoju lásku a za to, že si ma našla v tom veľkom svete Robloxu. 
+                Sľubujem ti, že ťa budem robiť šťastnou každý jeden deň. 
+                Dúfam, že sa ti tento darček páčil, moja kráľovná.
+                <br><br>
+                Navždy tvoj, Zaid. ❤️
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        music.volume = 0.2; 
+        function startStory() { music.play(); goStep(2, '#fff0f3'); createHearts(); }
+        function goStep(n, color) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            let target = document.getElementById('step'+n);
+            if(target) target.classList.add('active');
+            document.body.style.background = color;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        function toggleMusic() { music.paused ? music.play() : music.pause(); }
+        function moveNo() {
+            const b = document.getElementById('no-btn');
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+            b.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️'; heart.className = 'heart-bg';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
